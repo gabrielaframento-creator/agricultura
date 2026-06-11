@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agrinho Paraná 2026</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eaf6e9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #4caf50;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      margin: 0;
+    }
+    section {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    .plantacao, .sustentabilidade {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .card {
+      background-color: white;
+      border-radius: 8px;
+      padding: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      flex: 1 1 250px;
+      text-align: center;
+    }
+    .card img {
+      max-width: 100%;
+      border-radius: 5px;
+    }
+    #game {
+      text-align: center;
+      margin-top: 30px;
+    }
+    #money {
+      font-size: 1.2em;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Agrinho Paraná 2026</h1>
+    <p>Descubra a agricultura, sustentabilidade e divirta-se plantando!</p>
+  </header>
+
+  <section>
+    <h2>Como é feita a agricultura</h2>
+    <div class="plantacao">
+      <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/11/Corn_field.jpg" alt="Plantação de milho">
+        <p>Plantação de milho no Paraná</p>
+      </div>
+      <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Farming_Tractor_in_Field.jpg" alt="Trator">
+        <p>Uso de máquinas agrícolas para semear e colher</p>
+      </div>
+      <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Coffee_harvest.jpg" alt="Agricultor colhendo">
+        <p>Agricultores cuidando da colheita</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sustentabilidade</h2>
+    <div class="sustentabilidade">
+      <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Organic_farming.jpg" alt="Agricultura sustentável">
+        <p>Uso de técnicas sustentáveis para preservar o solo</p>
+      </div>
+      <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/Compost.jpg" alt="Compostagem">
+        <p>Compostagem para fertilizar sem químicos</p>
+      </div>
+      <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Water_Saving_Agriculture.jpg" alt="Irrigação eficiente">
+        <p>Irrigação eficiente para economizar água</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="game">
+    <h2>Joguinho de Plantar</h2>
+    <p id="money">Dinheiro: R$100</p>
+    <button onclick="plantar('milho')">Plantar Milho</button>
+    <button onclick="plantar('soja')">Plantar Soja</button>
+    <button onclick="plantar('trigo')">Plantar Trigo</button>
+    <p id="message"></p>
+    <audio id="duckSound" src="https://www.soundjay.com/animal/duck-1.mp3"></audio>
+  </section>
+
+  <script>
+    let dinheiro = 100;
+
+    function plantar(cultura) {
+      const chance = Math.random();
+      let ganho = 0;
+      let mensagem = '';
+
+      if(chance < 0.4) { // fracasso
+        ganho = -20;
+        mensagem = `Oh não! A colheita de ${cultura} não foi bem. Você perdeu R$20.`;
+        document.getElementById('duckSound').play();
+      } else { // sucesso
+        ganho = 30;
+        mensagem = `Parabéns! A colheita de ${cultura} foi boa. Você ganhou R$30.`;
+      }
+
+      dinheiro += ganho;
+      document.getElementById('money').textContent = `Dinheiro: R$${dinheiro}`;
+      document.getElementById('message').textContent = mensagem;
+    }
+  </script>
+
+</body>
+</html>
